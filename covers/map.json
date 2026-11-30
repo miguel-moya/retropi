@@ -2316,6 +2316,21 @@
   "p": "covers/megadrive/golden-axe-iii-p.webp",
   "lw": "covers/megadrive/golden-axe-iii-lomo.webp"
  },
+ "megadrive|greendog": {
+  "archivo": "covers/megadrive/greendog.jpg",
+  "t": 1796052573834,
+  "ssid": 255,
+  "nombre": "Greendog : The Beached Surfer Dude!",
+  "region": "eu",
+  "buscado": "Greendog",
+  "estado": "auto",
+  "logo": "covers/megadrive/greendog-logo.png",
+  "lomo": "covers/megadrive/greendog-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/greendog.webp",
+  "p": "covers/megadrive/greendog-p.webp",
+  "lw": "covers/megadrive/greendog-lomo.webp"
+ },
  "megadrive|gunstar heroes": {
   "archivo": "covers/megadrive/gunstar-heroes.jpg",
   "ssid": 89,
