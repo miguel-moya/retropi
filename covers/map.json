@@ -862,6 +862,21 @@
   "p": "covers/mastersystem/psycho-fox-p.webp",
   "lw": "covers/mastersystem/psycho-fox-lomo.webp"
  },
+ "mastersystem|quartet": {
+  "archivo": "covers/mastersystem/quartet.jpg",
+  "t": 1796563931238,
+  "ssid": 998,
+  "nombre": "Quartet",
+  "region": "eu",
+  "buscado": "Quartet",
+  "estado": "auto",
+  "logo": "covers/mastersystem/quartet-logo.png",
+  "lomo": "covers/mastersystem/quartet-lomo.png",
+  "extras": true,
+  "g": "covers/mastersystem/quartet.webp",
+  "p": "covers/mastersystem/quartet-p.webp",
+  "lw": "covers/mastersystem/quartet-lomo.webp"
+ },
  "mastersystem|r-type": {
   "archivo": "covers/mastersystem/r-type.jpg",
   "ssid": 814,
