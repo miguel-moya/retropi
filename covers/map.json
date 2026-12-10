@@ -1899,6 +1899,21 @@
   "p": "covers/megadrive/decap-attack-p.webp",
   "lw": "covers/megadrive/decap-attack-lomo.webp"
  },
+ "megadrive|dj boy": {
+  "archivo": "covers/megadrive/dj-boy.jpg",
+  "t": 1796931828358,
+  "ssid": 418,
+  "nombre": "DJ Boy",
+  "region": "eu",
+  "buscado": "DJ Boy",
+  "estado": "auto",
+  "logo": "covers/megadrive/dj-boy-logo.png",
+  "lomo": "covers/megadrive/dj-boy-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/dj-boy.webp",
+  "p": "covers/megadrive/dj-boy-p.webp",
+  "lw": "covers/megadrive/dj-boy-lomo.webp"
+ },
  "megadrive|donald in maui mallard": {
   "archivo": "covers/megadrive/donald-in-maui-mallard.jpg",
   "ssid": 70,
