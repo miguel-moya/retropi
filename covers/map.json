@@ -4118,6 +4118,21 @@
   "p": "covers/megadrive/zombies-ate-my-neighbors-p.webp",
   "lw": "covers/megadrive/zombies-ate-my-neighbors-lomo.webp"
  },
+ "megadrive|zool": {
+  "archivo": "covers/megadrive/zool.jpg",
+  "t": 1797505144777,
+  "ssid": 346,
+  "nombre": "Zool : Ninja of the “Nth” Dimension",
+  "region": "eu",
+  "buscado": "Zool",
+  "estado": "auto",
+  "logo": "covers/megadrive/zool-logo.png",
+  "lomo": "covers/megadrive/zool-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/zool.webp",
+  "p": "covers/megadrive/zool-p.webp",
+  "lw": "covers/megadrive/zool-lomo.webp"
+ },
  "nes|adventures of lolo": {
   "archivo": "covers/nes/adventures-of-lolo.jpg",
   "ssid": 1311,
