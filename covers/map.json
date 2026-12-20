@@ -2697,6 +2697,21 @@
   "p": "covers/megadrive/mega-bomberman-p.webp",
   "lw": "covers/megadrive/mega-bomberman-lomo.webp"
  },
+ "megadrive|mega games 1": {
+  "archivo": "covers/megadrive/mega-games-1.jpg",
+  "t": 1797761418124,
+  "ssid": 416,
+  "nombre": "Mega Games I",
+  "region": "eu",
+  "buscado": "Mega Games 1",
+  "estado": "auto",
+  "logo": "covers/megadrive/mega-games-1-logo.png",
+  "lomo": "covers/megadrive/mega-games-1-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/mega-games-1.webp",
+  "p": "covers/megadrive/mega-games-1-p.webp",
+  "lw": "covers/megadrive/mega-games-1-lomo.webp"
+ },
  "megadrive|mega games 2": {
   "archivo": "covers/megadrive/mega-games-2.jpg",
   "ssid": 440,
@@ -3014,6 +3029,21 @@
   "g": "covers/megadrive/pitfall-mayan-adventure.webp",
   "p": "covers/megadrive/pitfall-mayan-adventure-p.webp",
   "lw": "covers/megadrive/pitfall-mayan-adventure-lomo.webp"
+ },
+ "megadrive|pocahontas": {
+  "archivo": "covers/megadrive/pocahontas.jpg",
+  "t": 1797761410998,
+  "ssid": 132,
+  "nombre": "Pocahontas",
+  "region": "eu",
+  "buscado": "Pocahontas",
+  "estado": "auto",
+  "logo": "covers/megadrive/pocahontas-logo.png",
+  "lomo": "covers/megadrive/pocahontas-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/pocahontas.webp",
+  "p": "covers/megadrive/pocahontas-p.webp",
+  "lw": "covers/megadrive/pocahontas-lomo.webp"
  },
  "megadrive|probotector": {
   "archivo": "covers/megadrive/probotector.jpg",
@@ -4053,6 +4083,21 @@
   "g": "covers/megadrive/world-championship-soccer-2.webp",
   "p": "covers/megadrive/world-championship-soccer-2-p.webp",
   "lw": "covers/megadrive/world-championship-soccer-2-lomo.webp"
+ },
+ "megadrive|world class leader board": {
+  "archivo": "covers/megadrive/world-class-leader-board.jpg",
+  "t": 1797761423853,
+  "ssid": 654,
+  "nombre": "World Class Leader Board",
+  "region": "eu",
+  "buscado": "World Class Leader Board",
+  "estado": "auto",
+  "logo": "covers/megadrive/world-class-leader-board-logo.png",
+  "lomo": "covers/megadrive/world-class-leader-board-lomo.png",
+  "extras": true,
+  "g": "covers/megadrive/world-class-leader-board.webp",
+  "p": "covers/megadrive/world-class-leader-board-p.webp",
+  "lw": "covers/megadrive/world-class-leader-board-lomo.webp"
  },
  "megadrive|world cup italia '90": {
   "archivo": "covers/megadrive/world-cup-italia-90.jpg",
