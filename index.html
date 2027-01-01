@@ -65,6 +65,11 @@ svg{pointer-events:none}
 .caja-bal .cb-valor{padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px}
 .caja-bal .cb-valor > span,.caja-bal .par > div > span{font-size:12px;color:var(--mut)}
 .caja-bal .cb-valor b{font-family:var(--font);font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--amb);line-height:1.05}
+.caja-bal .cb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.caja-bal .cb-top .cb-valor{min-width:0}
+.caja-bal .cb-jue{padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;text-align:right}
+.caja-bal .cb-jue span{font-size:12px;color:var(--mut)}
+.caja-bal .cb-jue b{font-family:var(--font);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
 .caja-bal .par{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(var(--ink),.07)}
 .caja-bal .par > div{padding:12px 16px;display:flex;flex-direction:column;gap:3px}
 .caja-bal .par b{font-family:var(--font);font-size:19px;font-weight:700;letter-spacing:-.02em}
@@ -897,10 +902,10 @@ const PRESETS = {
 
 // Balance: lee la pestaña Finanzas tal cual (la app no recalcula esas cifras)
 // Caja principal: valor de la colección solo y grande; debajo filas de dos datos.
-function cajaBalance({ valor, balance, optimista, fila1, fila2 }) {
+function cajaBalance({ valor, juegos, balance, optimista, fila1, fila2 }) {
   const par = (a, b) => `<div class="par"><div><span>${a[0]}</span><b>${a[1]}</b></div><div><span>${b[0]}</span><b>${b[1]}</b></div></div>`;
   return `<div class="card caja-bal">
-    <div class="cb-valor"><span>Valor de la colección</span><b>${eur(valor)}</b></div>
+    <div class="cb-top"><div class="cb-valor"><span>Valor de la colección</span><b>${eur(valor)}</b></div>${juegos != null ? `<div class="cb-jue"><span>Juegos en colección</span><b>${nfmt(juegos)}</b></div>` : ''}</div>
     ${fila1 ? fila1.map(f => par(f[0], f[1])).join('') : par(['Balance', signo(balance)], ['Si vendes', signo(optimista)])}
     ${fila2 ? par(fila2[0], fila2[1]) : ''}
   </div>`;
@@ -924,7 +929,7 @@ function vFinanzas() {
       </div></a>`;
   return `<div class="wrap pg stack" style="gap:16px">
     ${cab({ titulo: 'Balance', grande: true })}
-    ${filas.length ? cajaBalance({ valor: tot('Valor colección'), balance: tot('Inversión actual'), optimista: tot('Inversión optimista'),
+    ${filas.length ? cajaBalance({ valor: tot('Valor colección'), juegos: tot('Nº de juegos'), balance: tot('Inversión actual'), optimista: tot('Inversión optimista'),
       fila2: [['Compras', eur(tot('Compras'))], ['Ventas', eur(tot('Ventas'))]] })
       + '<h2 class="sec-t">Por consola</h2>' : '<div class="empty">Sin datos de la pestaña Finanzas.</div>'}
     ${filas.map(card).join('')}
@@ -937,11 +942,11 @@ function vBalanceConsola(sis) {
   if (!r) return vNoEncontrado();
   const c = consolaDeSistema(sis);
   const sistemas = ((f && f.filas) || []).map(x => x['Sistema']), pos = { i: sistemas.indexOf(sis), total: sistemas.length };
-  const enVenta = c ? c.juegos.filter(g => g['Situación'] === 'En venta').length : null;
+  const enVenta = c ? c.juegos.filter(g => g['Situación'] === 'En venta' || g['Situación'] === 'En espera').length : null; // lo que cuenta la inversión optimista
   const opt = n(r['Inversión optimista']), act = n(r['Inversión actual']);
   const filas1 = [[['Juegos', esc(nfmt(r['Nº de juegos']))], ['Balance', signo(act)]]];
-  if (enVenta) filas1.push([['En venta', String(enVenta)], ['Si vendes', signo(opt)]]);
-  else if (enVenta == null && opt !== act) filas1.push([['En venta', '—'], ['Si vendes', signo(opt)]]);
+  if (enVenta) filas1.push([['En venta o en espera', String(enVenta)], ['Si vendes', signo(opt)]]);
+  else if (enVenta == null && opt !== act) filas1.push([['En venta o en espera', '—'], ['Si vendes', signo(opt)]]);
   const datos = `${cajaBalance({ valor: n(r['Valor colección']), fila1: filas1 })}
     <div class="card kv">
       <div><span>Compras</span><b>${eur(n(r['Compras']), 2)}</b></div>
@@ -949,7 +954,11 @@ function vBalanceConsola(sis) {
       <div><span>Coste por juego</span><b>${coste(n(r['Precio u. actual']))}</b></div>
       ${enVenta !== 0 ? `<div><span>Coste por juego si vendes</span><b>${coste(n(r['Precio u. optimista']))}</b></div>` : ''}
     </div>
-    <p class="muted" style="margin:-6px 4px 0;font-size:12px;line-height:1.5">Coste por juego: lo que te ha costado de media cada juego, descontando lo vendido. En verde, si sales ganando. «Si vendes»: vendiendo por su valor lo que tienes en venta.</p>`;
+    <div class="muted" style="margin:-6px 4px 0;font-size:12px;line-height:1.5;display:grid;gap:6px">
+      <p style="margin:0"><b>Coste por juego</b> (la cifra prudente): todo lo que has gastado menos lo que has cobrado, repartido entre los juegos que tienes en colección. Lo que tienes en venta o en espera cuenta como gasto porque aún no lo has cobrado, por eso sale más alto.</p>
+      <p style="margin:0"><b>Coste por juego si vendes</b> (la cifra real de tu colección): el mismo cálculo, suponiendo que vendes por su valor lo que tienes en venta o en espera.</p>
+      <p style="margin:0">En verde, si sales ganando. Lo que está «En camino» no cuenta hasta que llega. Lo «Reservado» ya cuenta como vendido.</p>
+    </div>`;
   let extra = '';
   if (c) {
     const sits = c.sits.filter(s => s !== 'Vendido');
@@ -1017,7 +1026,7 @@ function vAjustes() {
       <div style="display:flex;gap:8px"><a class="secbtn glass" href="#/conectar" style="flex:1">Cambiar URL o clave</a>${S.ui.ghToken && !S.tokForm ? '<button class="secbtn glass" type="button" data-act="ghform" style="flex:1">Cambiar token</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button class="secbtn glass" data-act="olvidar" style="flex:1;color:var(--red)">Olvidar la clave</button>${S.ui.ghToken ? '<button class="secbtn glass" type="button" data-act="ghborrar" style="flex:1;color:var(--red)">Quitar token</button>' : ''}</div></section>
     <a class="secbtn glass" href="#/estilos">Guía de estilos</a>
-    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v58 · solo lectura · para editar, usa la hoja</p>
+    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v59 · solo lectura · para editar, usa la hoja</p>
   </div>`;
 }
 
