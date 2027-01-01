@@ -207,6 +207,9 @@ html.en-transicion .cab:not(.flota),html.en-transicion .cab.flota.solida{backgro
 .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cov.sm{width:46px;height:64px;border-radius:3px;font-size:13px}
 .cov.xl{width:236px;height:331px;max-width:62vw;max-height:87vw;border-radius:4px;font-size:44px;transform-origin:50% 0;will-change:transform;box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 0 1px rgba(var(--ink),.08)}
+/* PS1: portada de caja de CD, cuadrada */
+.cov.sm.cd{height:46px;margin:9px 0}
+.cov.xl.cd{height:236px;max-height:62vw}
 /* game row */
 .list{display:flex;flex-direction:column;gap:8px;padding-top:12px}
 .g{display:flex;gap:12px;align-items:center;width:100%;padding:8px 12px 8px 8px;border-radius:16px;text-align:left}
@@ -361,6 +364,7 @@ label.f input:focus{border-color:var(--acc)}
   body[data-ruta=j] .hero{position:sticky;top:0;max-width:none;margin:0;padding:calc(var(--st) + 96px) 0 40px}
   body[data-ruta=j] .hero-bg{left:var(--lat)}
   body[data-ruta=j] .hero .cov.xl{width:300px;height:421px;max-width:none;max-height:none}
+  body[data-ruta=j] .hero .cov.xl.cd{height:300px}
   body[data-ruta=j] .wrap.detail{max-width:none;margin:0;padding:calc(var(--st) + 84px) 0 60px}
   /* balance: tarjetas de consola en rejilla */
   body[data-ruta=finanzas] .wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
@@ -464,7 +468,7 @@ const extras = g => { const p = PORTADAS[`${g._p || g._c}|${String(g['Título'])
   return { fondo: urlMedia(p.fondo, v), logo: urlMedia(p.logo, v), captura: urlMedia(p.captura, v), lomo: urlMedia(p.lw || p.lomo, v) }; };
 // portada ligera (WebP 264 px) para listas y estantería; grande (WebP 484 px) solo en la ficha
 const portada = (g, grande) => { const p = PORTADAS[`${g._p || g._c}|${String(g['Título']).trim().toLowerCase()}`]; return p && p.archivo ? urlMedia((grande ? p.g : p.p) || p.archivo, p.t || p.ssid) : (isImg(g.Portada) ? g.Portada : ''); };
-const cover = (g, cls) => `<span class="cov ${cls}" style="${coverBg(g)}">${esc(ini(g['Título']))}${portada(g) ? `<img loading="lazy" decoding="async" alt="" src="${esc(portada(g, cls === 'xl'))}" onerror="this.remove()">` : ''}</span>`;
+const cover = (g, cls) => `<span class="cov ${cls}${g._p === 'ps1' ? ' cd' : ''}" style="${coverBg(g)}">${esc(ini(g['Título']))}${portada(g) ? `<img loading="lazy" decoding="async" alt="" src="${esc(portada(g, cls === 'xl'))}" onerror="this.remove()">` : ''}</span>`;
 const plus = g => {
   const coste = n(g['Compra + Envío']);
   if (coste == null) return null;
@@ -486,7 +490,7 @@ function hace(iso) {
 }
 
 /* ============ datos ============ */
-const PLAT = { megadrive: 'Mega Drive', mastersystem: 'Master System', nes: 'NES' };
+const PLAT = { megadrive: 'Mega Drive', mastersystem: 'Master System', nes: 'NES', ps1: 'PS1' };
 const PLAT_ID = Object.fromEntries(Object.entries(PLAT).map(([k, v]) => [v, k])); // columna «Consola» (Duplicados) → consola de las portadas y tiendas
 function preparar() {
   const d = S.data; IDX = { juegos: [], porId: {}, consolas: [], logos: {} };
@@ -611,7 +615,9 @@ function htmlLista(c) {
   if (S.ui.view === 'cajas') {
     // Estantería 3D (prueba para comparar con la plana): cada juego es una caja con la portada delante y el lomo real en el lateral
     const escritorio = window.innerWidth >= 1024;
-    const ancho = Math.min(window.innerWidth, 560), w = escritorio ? 132 : Math.round(Math.min(140, (ancho - 120) / 3 * 0.92 * 1.08)), h = Math.round(w / 0.712), d = Math.round(w * 0.2);
+    // PS1: caja de CD casi cuadrada (portada 1:1) y fina; el resto, caja de cartucho alta
+    const cd = c.id === 'ps1';
+    const ancho = Math.min(window.innerWidth, 560), w = escritorio ? 132 : Math.round(Math.min(140, (ancho - 120) / 3 * 0.92 * 1.08)), h = cd ? w : Math.round(w / 0.712), d = cd ? Math.round(h * 0.095) : Math.round(w * 0.2);
     const cols = escritorio ? Math.max(4, Math.floor((window.innerWidth - 240 - 100) / (w + 44))) : 3;
     const giro = () => 30;   // mismo giro y misma perspectiva para todas: así ninguna caja sale estirada ni encogida
     let out = `<div class="shelf cajas3d" style="--w:${w}px;--h:${h}px;--d:${d}px">`;
@@ -760,6 +766,7 @@ function vJuego(gid) {
     ['consola', 'Consola', g._pn],
     g['Región'] ? ['region', 'Región', g['Región']] : null,
     g['Formato'] ? ['formato', 'Formato', g['Formato']] : null,
+    g['Edición'] ? ['formato', 'Edición', g['Edición']] : null,
     g['Fecha venta'] ? ['fecha', 'Fecha de venta', fecha(g['Fecha venta'])] : null,
     ['id', 'Referencia', g.ID],
   ].filter(Boolean).map(([i, k, v]) => `<div>${ROWICON[i]}<span>${esc(k)}<small>${esc(v)}</small></span></div>`).join('');
@@ -792,7 +799,7 @@ function vJuego(gid) {
 }
 
 /* ============ Buscar: búsqueda avanzada en toda la colección ============ */
-const PARTES = ['General', 'Caja', 'Manual', 'Cartucho', 'Insert'];
+const PARTES = ['General', 'Caja', 'Manual', 'Cartucho', 'Discos', 'Insert'];
 const NOTAS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 const ORDENES = { hoja: 'Orden de la hoja', 'estado-asc': 'Estado: peor primero', 'estado-desc': 'Estado: mejor primero',
   'valor-desc': 'Valor: mayor primero', 'valor-asc': 'Valor: menor primero', 'compra-desc': 'Compra + envío: mayor primero', az: 'A–Z' };
@@ -1026,7 +1033,7 @@ function vAjustes() {
       <div style="display:flex;gap:8px"><a class="secbtn glass" href="#/conectar" style="flex:1">Cambiar URL o clave</a>${S.ui.ghToken && !S.tokForm ? '<button class="secbtn glass" type="button" data-act="ghform" style="flex:1">Cambiar token</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button class="secbtn glass" data-act="olvidar" style="flex:1;color:var(--red)">Olvidar la clave</button>${S.ui.ghToken ? '<button class="secbtn glass" type="button" data-act="ghborrar" style="flex:1;color:var(--red)">Quitar token</button>' : ''}</div></section>
     <a class="secbtn glass" href="#/estilos">Guía de estilos</a>
-    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v60 · solo lectura · para editar, usa la hoja</p>
+    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v61 · solo lectura · para editar, usa la hoja</p>
   </div>`;
 }
 

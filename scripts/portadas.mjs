@@ -14,7 +14,7 @@ import path from 'node:path';
 
 const E = process.env;
 for (const k of ['SS_DEVID', 'SS_DEVPASSWORD', 'RETROPI_URL', 'RETROPI_KEY']) if (!E[k]) { console.error(`Falta el secreto ${k}`); process.exit(1); }
-const SISTEMA = { megadrive: 1, mastersystem: 2, nes: 3 };           // ids de sistema en ScreenScraper
+const SISTEMA = { megadrive: 1, mastersystem: 2, nes: 3, ps1: 57 };           // ids de sistema en ScreenScraper
 const REGIONES = ['eu', 'sp', 'fr', 'uk', 'de', 'it', 'wor', 'us', 'jp', 'ss'];
 const LIMITE = Number(E.LIMITE || 400);                               // máximo de títulos nuevos por ejecución
 const DIR = 'covers';
@@ -70,7 +70,7 @@ const datos = await (await fetch(`${E.RETROPI_URL}?key=${encodeURIComponent(E.RE
 if (!datos.ok) { console.error('El Apps Script no devolvió datos'); process.exit(1); }
 const titulos = new Map();
 // pestañas mixtas (Duplicados): la columna «Consola» dice de qué consola es cada juego y se reutilizan sus portadas
-const PLAT_ID = { 'Mega Drive': 'megadrive', 'Master System': 'mastersystem', 'NES': 'nes' };
+const PLAT_ID = { 'Mega Drive': 'megadrive', 'Master System': 'mastersystem', 'NES': 'nes', 'PS1': 'ps1' };
 for (const c of datos.consolas) {
   for (const g of c.juegos) {
     const cid = PLAT_ID[g['Consola']] || c.id;
