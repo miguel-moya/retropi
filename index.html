@@ -679,7 +679,7 @@ const ROWICON = {
 };
 
 const TERM = {}; // ajustes puntuales del término, solo en esta sesión
-const VINTED_PLAT = { megadrive: 1285, mastersystem: 1285, nes: 1268 }; // Master System se publica en Mega Drive
+const VINTED_PLAT = { megadrive: 1285, mastersystem: 1285, nes: 1268, ps1: 1277 }; // Master System se publica en Mega Drive
 const sinAcentos = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim();
 function tUrls(nombre, c) {
   const plat = PLAT[c] || '';
@@ -1033,7 +1033,7 @@ function vAjustes() {
       <div style="display:flex;gap:8px"><a class="secbtn glass" href="#/conectar" style="flex:1">Cambiar URL o clave</a>${S.ui.ghToken && !S.tokForm ? '<button class="secbtn glass" type="button" data-act="ghform" style="flex:1">Cambiar token</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button class="secbtn glass" data-act="olvidar" style="flex:1;color:var(--red)">Olvidar la clave</button>${S.ui.ghToken ? '<button class="secbtn glass" type="button" data-act="ghborrar" style="flex:1;color:var(--red)">Quitar token</button>' : ''}</div></section>
     <a class="secbtn glass" href="#/estilos">Guía de estilos</a>
-    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v61 · solo lectura · para editar, usa la hoja</p>
+    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v62 · solo lectura · para editar, usa la hoja</p>
   </div>`;
 }
 
