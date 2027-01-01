@@ -430,10 +430,10 @@ const ini = t => (String(t).replace(/[^\p{L}\p{N} ]/gu, ' ').split(' ').filter(w
 const n = v => isNum(v) ? v : null;
 
 // color del «punto de libro» de la estantería según la situación
-const PUNTO = { 'En venta': '#D9921A', 'Reservado': '#B4541F', 'De camino': '#7B4FC8', 'Me interesa': '#3E63C9', 'Vendido': '#5E6470',
+const PUNTO = { 'En venta': '#D9921A', 'Reservado': '#B4541F', 'En camino': '#7B4FC8', 'De camino': '#7B4FC8', 'Me interesa': '#3E63C9', 'Vendido': '#5E6470',
   'En espera': '#8C7A55', 'Devolución': '#B23A3A', 'Especulación': '#1E8C88' };
 const SIT = {
-  'En colección': ['#1E3A2C', '#86E3AE'], 'En venta': ['#3D3016', '#F5C35B'], 'De camino': ['#33224A', '#D2B1FF'],
+  'En colección': ['#1E3A2C', '#86E3AE'], 'En venta': ['#3D3016', '#F5C35B'], 'En camino': ['#33224A', '#D2B1FF'], 'De camino': ['#33224A', '#D2B1FF'],
   'Me interesa': ['#1E2A47', '#A3BEFF'], 'Vendido': ['#2A2D33', '#C3C8D1'], 'En espera': ['#2E2A22', '#E2CFA3'],
   'Devolución': ['#45201E', '#FF9C90'], 'Especulación': ['#123536', '#7FE3DF'], 'Reservado': ['#3A2F22', '#E8C49A'],
 };
@@ -1017,7 +1017,7 @@ function vAjustes() {
       <div style="display:flex;gap:8px"><a class="secbtn glass" href="#/conectar" style="flex:1">Cambiar URL o clave</a>${S.ui.ghToken && !S.tokForm ? '<button class="secbtn glass" type="button" data-act="ghform" style="flex:1">Cambiar token</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button class="secbtn glass" data-act="olvidar" style="flex:1;color:var(--red)">Olvidar la clave</button>${S.ui.ghToken ? '<button class="secbtn glass" type="button" data-act="ghborrar" style="flex:1;color:var(--red)">Quitar token</button>' : ''}</div></section>
     <a class="secbtn glass" href="#/estilos">Guía de estilos</a>
-    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v57 · solo lectura · para editar, usa la hoja</p>
+    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v58 · solo lectura · para editar, usa la hoja</p>
   </div>`;
 }
 
