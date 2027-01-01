@@ -1,0 +1,555 @@
+[
+  {
+    "t": "Final Fantasy VII",
+    "id": "19249",
+    "nombre": "Final Fantasy 7",
+    "tipos": {
+      "wheel": [
+        "jp",
+        "wor"
+      ],
+      "wheel-carbon": [
+        "jp",
+        "wor"
+      ],
+      "wheel-steel": [
+        "jp",
+        "wor"
+      ],
+      "box-2D": [
+        "asi",
+        "asi",
+        "de",
+        "de",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-2D-side": [
+        "asi",
+        "asi",
+        "de",
+        "de",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-2D-back": [
+        "asi",
+        "asi",
+        "de",
+        "de",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-texture": [
+        "asi",
+        "jp",
+        "de",
+        "eu",
+        "sp",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-3D": [
+        "asi",
+        "jp",
+        "de",
+        "eu",
+        "sp",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "support-texture": [
+        "de",
+        "eu",
+        "eu",
+        "eu",
+        "jp",
+        "jp",
+        "jp",
+        "us",
+        "us",
+        "us"
+      ],
+      "support-2D": [
+        "de",
+        "eu",
+        "eu",
+        "eu",
+        "jp",
+        "jp",
+        "jp",
+        "us",
+        "us",
+        "us"
+      ],
+      "box-scan": [
+        "sp",
+        "sp"
+      ]
+    }
+  },
+  {
+    "t": "Metal Gear Solid",
+    "id": "19260",
+    "nombre": "Metal Gear Solid",
+    "tipos": {
+      "wheel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-carbon": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-steel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D": [
+        "de",
+        "eu",
+        "fr",
+        "jp",
+        "sp",
+        "uk",
+        "us"
+      ],
+      "box-2D-side": [
+        "de",
+        "eu",
+        "fr",
+        "jp",
+        "sp",
+        "uk",
+        "us"
+      ],
+      "box-2D-back": [
+        "de",
+        "eu",
+        "fr",
+        "jp",
+        "sp",
+        "uk",
+        "us"
+      ],
+      "box-texture": [
+        "de",
+        "eu",
+        "sp",
+        "fr",
+        "jp",
+        "sp",
+        "uk",
+        "eu",
+        "us"
+      ],
+      "box-3D": [
+        "de",
+        "eu",
+        "sp",
+        "fr",
+        "jp",
+        "sp",
+        "uk",
+        "eu",
+        "us"
+      ],
+      "support-texture": [
+        "de",
+        "de",
+        "eu",
+        "eu",
+        "uk",
+        "eu",
+        "eu",
+        "uk",
+        "jp",
+        "jp",
+        "jp",
+        "sp",
+        "sp",
+        "us",
+        "us"
+      ],
+      "support-2D": [
+        "de",
+        "de",
+        "eu",
+        "eu",
+        "jp",
+        "jp",
+        "jp",
+        "sp",
+        "sp",
+        "us",
+        "us"
+      ]
+    }
+  },
+  {
+    "t": "Gran Turismo 2",
+    "id": "19304",
+    "nombre": "Gran Turismo 2 (Arcade Mode)",
+    "tipos": {
+      "wheel-hd": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-carbon": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-steel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D": [
+        "asi",
+        "eu",
+        "fr",
+        "us"
+      ],
+      "box-2D-side": [
+        "asi",
+        "jp",
+        "eu",
+        "fr",
+        "us"
+      ],
+      "box-2D-back": [
+        "asi",
+        "eu",
+        "fr",
+        "us"
+      ],
+      "box-texture": [
+        "asi",
+        "jp",
+        "eu",
+        "fr",
+        "us"
+      ],
+      "box-3D": [
+        "asi",
+        "jp",
+        "eu",
+        "fr",
+        "us"
+      ],
+      "support-texture": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "support-2D": [
+        "eu",
+        "jp",
+        "us"
+      ]
+    }
+  },
+  {
+    "t": "Oddworld Abe's Exoddus",
+    "error": "sin resultado"
+  },
+  {
+    "t": "Heart of Darkness",
+    "id": "19312",
+    "nombre": "Heart Of Darkness",
+    "tipos": {
+      "wheel": [
+        "wor",
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "us"
+      ],
+      "wheel-carbon": [
+        "wor"
+      ],
+      "wheel-steel": [
+        "wor"
+      ],
+      "box-2D": [
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "sp",
+        "us"
+      ],
+      "box-2D-side": [
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "sp",
+        "us"
+      ],
+      "box-2D-back": [
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "sp",
+        "us"
+      ],
+      "box-texture": [
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "sp",
+        "us"
+      ],
+      "box-3D": [
+        "de",
+        "eu",
+        "fr",
+        "it",
+        "sp",
+        "us"
+      ],
+      "support-texture": [
+        "eu",
+        "eu",
+        "fr",
+        "fr",
+        "it",
+        "it",
+        "us",
+        "us"
+      ],
+      "support-2D": [
+        "eu",
+        "eu",
+        "fr",
+        "fr",
+        "it",
+        "it",
+        "us",
+        "us"
+      ]
+    }
+  },
+  {
+    "t": "Ridge Racer Type 4",
+    "id": "19537",
+    "nombre": "Ridge Racer Type 4",
+    "tipos": {
+      "wheel": [
+        "eu"
+      ],
+      "wheel-hd": [
+        "jp",
+        "us"
+      ],
+      "wheel-carbon": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-steel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D": [
+        "asi",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-2D-side": [
+        "asi",
+        "jp",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-2D-back": [
+        "asi",
+        "eu",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-texture": [
+        "asi",
+        "jp",
+        "eu",
+        "pt",
+        "ru",
+        "sp",
+        "uk",
+        "fr",
+        "de",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "box-3D": [
+        "asi",
+        "jp",
+        "eu",
+        "pt",
+        "ru",
+        "sp",
+        "uk",
+        "fr",
+        "de",
+        "fr",
+        "sp",
+        "us"
+      ],
+      "support-texture": [
+        "eu",
+        "jp",
+        "jp",
+        "us",
+        "us"
+      ],
+      "support-2D": [
+        "eu",
+        "jp",
+        "jp",
+        "us",
+        "us"
+      ]
+    }
+  },
+  {
+    "t": "Air Combat",
+    "id": "19590",
+    "nombre": "Air Combat",
+    "tipos": {
+      "wheel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-carbon": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "wheel-steel": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D": [
+        "ame",
+        "us",
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D-side": [
+        "ame",
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-2D-back": [
+        "ame",
+        "us",
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-texture": [
+        "ame",
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-3D": [
+        "ame",
+        "eu",
+        "jp",
+        "us"
+      ],
+      "support-texture": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "support-2D": [
+        "eu",
+        "jp",
+        "us"
+      ],
+      "box-scan": [
+        "eu"
+      ]
+    }
+  },
+  {
+    "t": "Libero Grande",
+    "id": "20053",
+    "nombre": "Libero Grande",
+    "tipos": {
+      "wheel": [
+        "wor"
+      ],
+      "wheel-carbon": [
+        "wor"
+      ],
+      "wheel-steel": [
+        "wor"
+      ],
+      "box-2D": [
+        "eu",
+        "fr",
+        "jp"
+      ],
+      "box-2D-side": [
+        "eu",
+        "fr",
+        "jp"
+      ],
+      "box-2D-back": [
+        "eu",
+        "fr",
+        "jp",
+        "uk"
+      ],
+      "box-texture": [
+        "eu",
+        "fr",
+        "jp"
+      ],
+      "box-3D": [
+        "eu",
+        "fr",
+        "jp"
+      ],
+      "support-texture": [
+        "eu",
+        "jp"
+      ],
+      "support-2D": [
+        "eu",
+        "jp"
+      ]
+    }
+  }
+]
