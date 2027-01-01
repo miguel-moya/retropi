@@ -65,11 +65,11 @@ svg{pointer-events:none}
 .caja-bal .cb-valor{padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px}
 .caja-bal .cb-valor > span,.caja-bal .par > div > span{font-size:12px;color:var(--mut)}
 .caja-bal .cb-valor b{font-family:var(--font);font-size:34px;font-weight:700;letter-spacing:-.03em;color:var(--amb);line-height:1.05}
-.caja-bal .cb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.caja-bal .cb-top .cb-valor{min-width:0}
-.caja-bal .cb-jue{padding:18px 16px 16px;display:flex;flex-direction:column;gap:4px;text-align:right}
+.caja-bal .cb-top{display:grid;grid-template-columns:1fr 1fr;align-items:end}
+.caja-bal .cb-top .cb-valor{min-width:0;white-space:nowrap}
+.caja-bal .cb-jue{padding:18px 16px 16px;display:flex;flex-direction:column;gap:3px}
 .caja-bal .cb-jue span{font-size:12px;color:var(--mut)}
-.caja-bal .cb-jue b{font-family:var(--font);font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.05}
+.caja-bal .cb-jue b{font-family:var(--font);font-size:19px;font-weight:700;letter-spacing:-.02em}
 .caja-bal .par{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(var(--ink),.07)}
 .caja-bal .par > div{padding:12px 16px;display:flex;flex-direction:column;gap:3px}
 .caja-bal .par b{font-family:var(--font);font-size:19px;font-weight:700;letter-spacing:-.02em}
@@ -1026,7 +1026,7 @@ function vAjustes() {
       <div style="display:flex;gap:8px"><a class="secbtn glass" href="#/conectar" style="flex:1">Cambiar URL o clave</a>${S.ui.ghToken && !S.tokForm ? '<button class="secbtn glass" type="button" data-act="ghform" style="flex:1">Cambiar token</button>' : ''}</div>
       <div style="display:flex;gap:8px"><button class="secbtn glass" data-act="olvidar" style="flex:1;color:var(--red)">Olvidar la clave</button>${S.ui.ghToken ? '<button class="secbtn glass" type="button" data-act="ghborrar" style="flex:1;color:var(--red)">Quitar token</button>' : ''}</div></section>
     <a class="secbtn glass" href="#/estilos">Guía de estilos</a>
-    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v59 · solo lectura · para editar, usa la hoja</p>
+    <p class="muted" style="font-size:12px;line-height:1.5;text-align:center">RetroPi v60 · solo lectura · para editar, usa la hoja</p>
   </div>`;
 }
 
