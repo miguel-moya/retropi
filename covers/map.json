@@ -4924,8 +4924,19 @@
   "lw": "covers/ps1/circuit-breakers-lomo.webp"
  },
  "ps1|colin mcrae rally 2": {
-  "estado": "no encontrado",
-  "buscado": "Colin McRae Rally 2"
+  "archivo": "covers/ps1/colin-mcrae-rally-2.jpg",
+  "t": 1798807889721,
+  "ssid": 19535,
+  "nombre": "Colin McRae Rally 2.0",
+  "region": "eu",
+  "buscado": "Colin McRae Rally 2.0",
+  "estado": "corregido",
+  "logo": "covers/ps1/colin-mcrae-rally-2-logo.png",
+  "lomo": "covers/ps1/colin-mcrae-rally-2-lomo.png",
+  "extras": true,
+  "g": "covers/ps1/colin-mcrae-rally-2.webp",
+  "p": "covers/ps1/colin-mcrae-rally-2-p.webp",
+  "lw": "covers/ps1/colin-mcrae-rally-2-lomo.webp"
  },
  "ps1|cool boarders 3": {
   "archivo": "covers/ps1/cool-boarders-3.jpg",
@@ -5243,8 +5254,19 @@
   "lw": "covers/ps1/mundial-fifa-2002-lomo.webp"
  },
  "ps1|oddworld abe's exoddus": {
-  "estado": "no encontrado",
-  "buscado": "Oddworld Abe's Exoddus"
+  "archivo": "covers/ps1/oddworld-abe-s-exoddus.jpg",
+  "t": 1798807880925,
+  "ssid": 19313,
+  "nombre": "Oddworld : Abe's Exoddus",
+  "region": "eu",
+  "buscado": "Abe's Exoddus",
+  "estado": "corregido",
+  "logo": "covers/ps1/oddworld-abe-s-exoddus-logo.png",
+  "lomo": "covers/ps1/oddworld-abe-s-exoddus-lomo.png",
+  "extras": true,
+  "g": "covers/ps1/oddworld-abe-s-exoddus.webp",
+  "p": "covers/ps1/oddworld-abe-s-exoddus-p.webp",
+  "lw": "covers/ps1/oddworld-abe-s-exoddus-lomo.webp"
  },
  "ps1|oddworld abe's oddysee": {
   "archivo": "covers/ps1/oddworld-abe-s-oddysee.jpg",
