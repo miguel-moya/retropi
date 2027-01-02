@@ -4274,6 +4274,21 @@
   "p": "covers/nes/blades-of-steel-p.webp",
   "lw": "covers/nes/blades-of-steel-lomo.webp"
  },
+ "nes|boulder dash": {
+  "archivo": "covers/nes/boulder-dash.jpg",
+  "t": 1798889434705,
+  "ssid": 1357,
+  "nombre": "Boulder Dash",
+  "region": "eu",
+  "buscado": "Boulder Dash",
+  "estado": "auto",
+  "logo": "covers/nes/boulder-dash-logo.png",
+  "lomo": "covers/nes/boulder-dash-lomo.png",
+  "extras": true,
+  "g": "covers/nes/boulder-dash.webp",
+  "p": "covers/nes/boulder-dash-p.webp",
+  "lw": "covers/nes/boulder-dash-lomo.webp"
+ },
  "nes|captain skyhawk": {
   "archivo": "covers/nes/captain-skyhawk.jpg",
   "ssid": 1385,
